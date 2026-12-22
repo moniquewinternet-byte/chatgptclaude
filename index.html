@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatGPT vs Claude — Veja a diferença</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',system-ui,sans-serif;background:#070d1f;color:#f5f7ff;min-height:100vh;padding:32px 16px;background-image:linear-gradient(rgba(0,51,153,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,51,153,0.07) 1px,transparent 1px);background-size:40px 40px}
+.wrap{max-width:860px;margin:0 auto}
+.header{text-align:center;margin-bottom:28px}
+.badge{display:inline-block;background:rgba(212,98,26,0.15);border:1px solid rgba(212,98,26,0.4);color:#e8752a;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin-bottom:14px;font-family:'Space Grotesk',sans-serif}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,5vw,44px);font-weight:700;line-height:1.1;margin-bottom:10px;background:linear-gradient(135deg,#fff 40%,#99bbee);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:14px;color:#8892a4;font-weight:300;max-width:440px;margin:0 auto;line-height:1.6}
+.secao{background:#0d1630;border:1px solid rgba(255,255,255,0.07);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.secao-toggle{width:100%;background:none;border:none;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#8892a4;transition:color 0.2s}
+.secao-toggle:hover{color:#e8752a}
+.arrow{font-size:13px;transition:transform 0.3s;display:inline-block}
+.secao-conteudo{display:none;padding:0 18px 18px}
+.secao-conteudo.aberto{display:block}
+@keyframes piscar{0%,100%{opacity:1}50%{opacity:0.15}}
+.pisca{animation:piscar 1s ease-in-out infinite}
+.dif-item{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.dif-item:last-child{border-bottom:none;padding-bottom:0}
+.dif-icon{width:30px;height:30px;border-radius:8px;background:rgba(212,98,26,0.12);border:1px solid rgba(212,98,26,0.2);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;margin-top:1px}
+.dif-t{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;color:#f5f7ff;display:block;margin-bottom:2px}
+.dif-d{font-size:11px;color:#8892a4;line-height:1.5;margin:0}
+.tarefas-wrap{background:#0d1630;border:1px solid rgba(255,255,255,0.07);border-radius:14px;margin-bottom:10px;padding:14px 18px}
+.tarefas-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#8892a4;margin-bottom:10px;display:block;font-family:'Space Grotesk',sans-serif}
+.exemplos{display:flex;gap:8px;flex-wrap:wrap}
+.exemplo-btn{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:100px;color:#8892a4;font-size:12px;padding:6px 14px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.2s}
+.exemplo-btn:hover,.exemplo-btn.ativo{background:rgba(212,98,26,0.15);border-color:rgba(212,98,26,0.4);color:#e8752a}
+.cards-secao{background:#0d1630;border:1px solid rgba(255,255,255,0.07);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.cards-toggle{width:100%;background:none;border:none;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#8892a4;transition:color 0.2s}
+.cards-toggle:hover{color:#e8752a}
+.cards-conteudo{display:none;padding:0 14px 14px}
+.cards-conteudo.aberto{display:block}
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:580px){.cards-grid{grid-template-columns:1fr}}
+.card{background:#070d1f;border-radius:10px;overflow:hidden}
+.card-gpt{border:1px solid rgba(255,255,255,0.07)}
+.card-claude{border:1px solid rgba(212,98,26,0.22)}
+.card-head{padding:11px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,0.04)}
+.card-gpt .card-head{background:rgba(16,163,127,0.06)}
+.card-claude .card-head{background:rgba(0,51,153,0.12);border-bottom-color:rgba(212,98,26,0.1)}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dot-gpt{background:#10a37f}
+.dot-claude{background:#D4621A;box-shadow:0 0 5px rgba(212,98,26,0.5)}
+.card-nome{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:12px}
+.nome-gpt{color:#10a37f}
+.nome-claude{color:#e8752a}
+.card-tag{margin-left:auto;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border-radius:100px}
+.tag-gpt{background:rgba(16,163,127,0.1);color:#10a37f;border:1px solid rgba(16,163,127,0.2)}
+.tag-claude{background:rgba(212,98,26,0.1);color:#e8752a;border:1px solid rgba(212,98,26,0.2)}
+.card-body{padding:12px 14px;font-size:11px;line-height:1.8;white-space:pre-wrap}
+.card-body-gpt{color:rgba(245,247,255,0.6)}
+.card-body-claude{color:rgba(245,247,255,0.9)}
+.cta{text-align:center;padding:26px 20px;background:linear-gradient(135deg,rgba(0,51,153,0.18),rgba(212,98,26,0.08));border:1px solid rgba(212,98,26,0.18);border-radius:14px;margin-bottom:40px}
+.cta h3{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;margin-bottom:8px}
+.cta p{color:#8892a4;font-size:13px;margin-bottom:18px;line-height:1.6}
+.btn-vaga{display:inline-block;background:#D4621A;color:white;text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;padding:11px 26px;border-radius:100px;transition:all 0.2s}
+.btn-vaga:hover{background:#e8752a;transform:translateY(-1px)}
+.cta-info{margin-top:11px;font-size:10px;color:rgba(255,255,255,0.2)}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.78);align-items:center;justify-content:center;z-index:1000;padding:20px}
+.overlay.ativo{display:flex}
+.popup{background:#0d1630;border:1px solid rgba(212,98,26,0.35);border-radius:18px;padding:30px;max-width:400px;width:100%;text-align:center;position:relative}
+.popup-close{position:absolute;top:12px;right:14px;background:none;border:none;color:#8892a4;font-size:20px;cursor:pointer;line-height:1}
+.popup-icon{width:42px;height:42px;border-radius:11px;background:rgba(212,98,26,0.15);border:1px solid rgba(212,98,26,0.3);display:flex;align-items:center;justify-content:center;font-size:18px;margin:0 auto 14px}
+.popup h3{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:500;margin-bottom:10px;line-height:1.5;color:#f5f7ff}
+.popup p{color:#8892a4;font-size:13px;margin-bottom:18px;line-height:1.6}
+.btn-popup{display:block;background:#D4621A;color:white;text-decoration:none;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;padding:12px 26px;border-radius:100px;margin-bottom:10px;transition:all 0.2s}
+.btn-popup:hover{background:#e8752a}
+.btn-agora-nao{background:none;border:none;color:#8892a4;font-size:12px;cursor:pointer;text-decoration:underline}
+.popup-footer{margin-top:12px;font-size:10px;color:rgba(255,255,255,0.2)}
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay">
+  <div class="popup">
+    <button class="popup-close" onclick="fecharPopup()">×</button>
+    <div class="popup-icon">✦</div>
+    <h3>O ChatGPT esquece quem você é toda hora, né?</h3>
+    <p>O Claude lembra. E dá pra ensinar ele habilidades específicas do seu negócio, conectar no seu Instagram, criar do jeito que você trabalha.<br><br>No Workshop Claude na Prática a gente faz tudo isso ao vivo.<br><br>Dia 20 de maio, 19h30.</p>
+    <a href="https://chk.eduzz.com/gvk4xufn" target="_blank" class="btn-popup">Quero minha vaga</a>
+    <button class="btn-agora-nao" onclick="fecharPopup()">Agora não</button>
+    <div class="popup-footer">com Monique Wasserman · Monique Tecnologia</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="header">
+    <div class="badge">Experimento ao vivo</div>
+    <h1>ChatGPT vs Claude<br>Veja a diferença agora</h1>
+    <p class="sub">Escolha uma tarefa e veja como cada IA responde. Real, sem edição.</p>
+  </div>
+
+  <!-- 1. O que observar -->
+  <div class="secao">
+    <button class="secao-toggle" onclick="toggleSecao('observar', this)">
+      <span>o que observar</span>
+      <span class="arrow" id="arrow-observar">▾</span>
+    </button>
+    <div class="secao-conteudo" id="conteudo-observar">
+      <div class="dif-item">
+        <div class="dif-icon">🧠</div>
+        <div><strong class="dif-t">Memória de contexto</strong><p class="dif-d">Com os Projetos do Claude, ele lembra quem você é, seu negócio e seu tom de voz em todas as conversas.</p></div>
+      </div>
+      <div class="dif-item">
+        <div class="dif-icon">💬</div>
+        <div><strong class="dif-t">Direto e sincero, sem passar a mão na cabeça</strong><p class="dif-d">O Claude aponta o que pode melhorar, discorda quando faz sentido e não fica só validando o que você disse.</p></div>
+      </div>
+      <div class="dif-item">
+        <div class="dif-icon">📄</div>
+        <div><strong class="dif-t">Entrega algo concreto</strong><p class="dif-d">Ele não só responde — cria páginas, documentos e apresentações prontos pra usar em segundos.</p></div>
+      </div>
+      <div class="dif-item">
+        <div class="dif-icon">⚡</div>
+        <div><strong class="dif-t">Skills personalizadas</strong><p class="dif-d">Habilidades que você instala e o Claude usa no contexto do seu negócio — do jeito que você trabalha.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Escolha a tarefa -->
+  <div class="tarefas-wrap">
+    <span class="tarefas-label">escolha uma tarefa para testar</span>
+    <div class="exemplos">
+      <button class="exemplo-btn ativo" onclick="mostrar(0, this)">Proposta comercial</button>
+      <button class="exemplo-btn" onclick="mostrar(1, this)">Resposta para cliente</button>
+      <button class="exemplo-btn" onclick="mostrar(2, this)">Post Instagram</button>
+      <button class="exemplo-btn" onclick="mostrar(3, this)">Planejamento de conteúdo</button>
+    </div>
+  </div>
+
+  <!-- 3. Cards -->
+  <div class="cards-secao" style="display:none">
+    <button class="cards-toggle" id="cards-toggle" onclick="toggleCards()">
+      <span>ChatGPT vs Claude — clique para ver</span>
+      <span class="arrow pisca" id="arrow-cards">▾</span>
+    </button>
+  </div>
+
+  <!-- Card ChatGPT -->
+  <div class="cards-secao">
+    <button class="cards-toggle" id="toggle-gpt" onclick="toggleCard('gpt')">
+      <span style="display:flex;align-items:center;gap:8px;"><span style="width:7px;height:7px;border-radius:50%;background:#10a37f;display:inline-block;"></span> <span style="color:#10a37f;">ChatGPT</span> <span style="font-size:9px;background:rgba(16,163,127,0.1);color:#10a37f;border:1px solid rgba(16,163,127,0.2);padding:1px 7px;border-radius:100px;letter-spacing:1px;">PADRÃO</span></span>
+      <span class="arrow pisca" id="arrow-gpt">▾</span>
+    </button>
+    <div class="cards-conteudo" id="conteudo-gpt">
+      <div class="card-body card-body-gpt" id="resGPT" style="padding:0 4px 4px;"></div>
+    </div>
+  </div>
+
+  <!-- Card Claude -->
+  <div class="cards-secao" style="border-color:rgba(212,98,26,0.22);">
+    <button class="cards-toggle" id="toggle-claude" onclick="toggleCard('claude')">
+      <span style="display:flex;align-items:center;gap:8px;"><span style="width:7px;height:7px;border-radius:50%;background:#D4621A;box-shadow:0 0 5px rgba(212,98,26,0.5);display:inline-block;"></span> <span style="color:#e8752a;">Claude</span> <span style="font-size:9px;background:rgba(212,98,26,0.1);color:#e8752a;border:1px solid rgba(212,98,26,0.2);padding:1px 7px;border-radius:100px;letter-spacing:1px;">COMPLETO</span></span>
+      <span class="arrow pisca" id="arrow-claude">▾</span>
+    </button>
+    <div class="cards-conteudo" id="conteudo-claude">
+      <div class="card-body card-body-claude" id="resClaude" style="padding:0 4px 4px;"></div>
+    </div>
+  </div>
+
+  <!-- 4. CTA sempre visível -->
+  <div class="cta">
+    <h3>Quer aprender a usar o Claude na prática?</h3>
+    <p>O que você viu aqui foi só escrita. O Claude faz muito mais do que isso.</p>
+    <p>Sabe quando você explica tudo pro ChatGPT e na próxima conversa ele esqueceu quem você é? O Claude lembra. Sempre.</p>
+    <p>Quer ensinar ele a trabalhar do jeito que você trabalha? No Claude você instala Skills — e a gente vai criar uma personalizada pro seu negócio ao vivo.</p>
+    <p>Quer que ele leia seu Instagram e te diga o que melhorar? Tem uma extensão pra isso.</p>
+    <p>No dia 20 a gente aprende tudo isso na prática. Duas horas, ao vivo, no seu negócio.</p>
+    <a href="https://chk.eduzz.com/gvk4xufn" target="_blank" class="btn-vaga">Quero minha vaga →</a>
+    <div class="cta-info">com Monique Wasserman · Monique Tecnologia</div>
+  </div>
+
+</div>
+
+<script>
+const RESPOSTAS = [
+  {
+    gpt: `PROPOSTA COMERCIAL\nWorkshop Claude na Prática\n\nOlá, [Nome]!\n\nSegue abaixo as informações sobre o Workshop Claude na Prática.\n\nSOBRE O WORKSHOP\nO workshop tem como objetivo ensinar o uso prático do Claude AI para aplicação no dia a dia do negócio.\n\nO QUE SERÁ ABORDADO\n* Introdução ao Claude e suas funcionalidades\n* Como usar o Claude no contexto profissional\n* Dicas e boas práticas de uso\n* Sessão de perguntas e respostas\n\nINFORMAÇÕES\n* Data: 20 de maio de 2026\n* Horário: 19h30\n* Formato: Online ao vivo\n* Investimento: R$ 97,00\n\nFORMAS DE PAGAMENTO\n* PIX\n* Cartão de crédito\n* Boleto bancário\n\nFicamos à disposição para mais informações.\n\nAtenciosamente,\n[Nome]`,
+    claude: `Como eu não tenho informações na memória sobre o seu negócio e não temos um Projeto configurado com o seu contexto, vou te entregar uma versão padrão. Ela já funciona, mas pode ficar muito melhor com mais contexto. Segue abaixo:\n\nOi, [Nome]!\n\nObrigada pelo interesse no Workshop Claude na Prática. Deixa eu te contar o que você vai encontrar lá.\n\nO QUE É\nUma aula ao vivo de 2 horas onde a gente configura o Claude juntos, no seu negócio, em tempo real. Você não sai só com teoria — você sai com tudo funcionando no mesmo dia.\n\nO QUE VOCÊ VAI FAZER NO WORKSHOP\n- Criar o Projeto da sua empresa dentro do Claude\n- Instalar e usar Skills personalizadas\n- Ativar a extensão Chrome para usar o Claude em qualquer plataforma\n- Conhecer o Claude Design, lançado em abril de 2026\n\nBÔNUS INCLUSOS\n- Dever de casa prévio para você chegar preparada\n- Desafio de 10 dias pós-workshop para consolidar o aprendizado\n\nDETALHES\n- Data: 20 de maio de 2026, às 19h30\n- Formato: ao vivo pelo Google Meet\n- Gravação disponível por 3 meses\n- Investimento: R$ 97,00\n\nPara garantir sua vaga: chk.eduzz.com/gvk4xufn\n\nQualquer dúvida me chama. Vai ser um presente ter você lá!\n\nMonique Wasserman\nMonique Tecnologia\n\n---\n\nQuer que eu personalize isso para o seu negócio? Me responde três perguntas rápidas:\n\n- Qual é o contexto do cliente para quem essa proposta é destinada?\n- Qual é o serviço principal que você oferece?\n- Qual formato você prefere: texto corrido, tópicos, apresentação?\n\nSe tiver identidade visual — paleta de cores, tipografia, logo — me envia também que eu já entrego formatado nas suas cores. Com essas informações a entrega muda completamente.`
+  },
+  {
+    gpt: `Olá, [Nome]!\n\nObrigada pelo seu contato e interesse no workshop.\n\nO Workshop Claude na Prática foi desenvolvido para pessoas que desejam aprender a utilizar a inteligência artificial de forma prática no seu dia a dia profissional.\n\nNão é necessário ter conhecimento prévio em tecnologia para participar. O conteúdo foi estruturado de forma didática e acessível para todos os níveis.\n\nDurante o evento, serão abordados os principais recursos da ferramenta, com demonstrações ao vivo e orientações práticas.\n\nAcreditamos que você conseguirá acompanhar e aproveitar bem o conteúdo.\n\nCaso tenha mais dúvidas, estamos à disposição.\n\nAtenciosamente,\n[Nome]`,
+    claude: `Como eu não tenho informações na memória sobre o seu negócio e não temos um Projeto configurado com o seu contexto, vou te entregar uma versão padrão. Ela já funciona, mas pode ficar muito melhor com mais contexto. Segue abaixo:\n\nOi, [Nome]! Que bom que você perguntou, porque essa dúvida é exatamente a mais comum.\n\nSim, o workshop é pra você — especialmente pra você.\n\nO Workshop Claude na Prática foi feito pra quem já tentou usar IA em algum momento, achou confuso e desistiu. Não pra quem já domina tudo.\n\nA gente vai do zero ao funcionando em 2 horas. Você chega com o dever de casa feito, a gente configura tudo ao vivo no seu negócio, e você sai usando de verdade.\n\nO único detalhe é que ter o Claude Pro ativo melhora muito a experiência — é de 10 pra 100. Não é obrigação, mas vale considerar antes do dia 20.\n\nQualquer outra dúvida me chama aqui. Vai ser um presente ter você lá!\n\nMonique\n\n---\n\nQuer que eu personalize isso para o seu negócio? Me responde três perguntas rápidas:\n\n- Qual é o contexto do cliente para quem essa resposta é destinada?\n- Qual objeção específica ela levantou?\n- Qual tom você prefere: mais acolhedor, mais direto ou mais descontraído?\n\nSe tiver identidade visual — paleta de cores, tipografia, logo — me envia também que eu já entrego formatado nas suas cores. Com essas informações a entrega muda completamente.`
+  },
+  {
+    gpt: `🚀 Novidade incrível para você!\n\nEstou lançando o Workshop Claude na Prática e você não pode ficar de fora! ✨\n\nSe você quer aprender a usar Inteligência Artificial no seu negócio, essa é a sua oportunidade!\n\nO que você vai aprender:\n✅ Como usar o Claude AI na prática\n✅ Ferramentas e funcionalidades essenciais\n✅ Aplicação no seu negócio do dia a dia\n\n📅 Data: 20 de maio\n🕢 19h30\n💻 Online ao vivo\n💰 R$ 97,00\n\nVagas limitadas! Garanta já a sua!\n\n👉 Link na bio\n\n#workshop #claudeai #inteligenciaartificial #empreendedorismo #negócios`,
+    claude: `Como eu não tenho informações na memória sobre o seu negócio e não temos um Projeto configurado com o seu contexto, vou te entregar uma versão padrão. Ela já funciona, mas pode ficar muito melhor com mais contexto. Segue abaixo:\n\nVocê já abriu o Claude, fez uma pergunta, achou interessante e fechou a aba.\n\nE ficou por isso mesmo.\n\nNão é falta de vontade. É que ninguém te mostrou como configurar antes de usar. IA sem configuração é como contratar uma assistente e não explicar nada sobre o seu negócio — ela vai responder, mas de forma genérica.\n\nNo Workshop Claude na Prática, a gente resolve isso ao vivo.\n\nEm 2 horas você cria o Projeto da sua empresa, instala Skills, ativa a extensão Chrome e ainda conhece o Claude Design, que lançou agora em abril.\n\nVocê chega com o dever de casa feito. A gente monta tudo junto.\n\n📅 20 de maio, 19h30\n💻 Ao vivo pelo Google Meet\n💰 R$ 97\n\nLink na bio. Número limitado de pessoas.\n\n#claudeai #workshopIA #inteligenciaartificial #empreendedoras #tecnologia\n\n---\n\nQuer que eu personalize isso para o seu negócio? Me responde três perguntas rápidas:\n\n- Para quem é a sua mentoria e qual problema ela resolve?\n- Qual é o seu diferencial em relação a outras do mesmo tema?\n- Qual tom você prefere: mais direto, mais emocional ou mais leve?\n\nSe tiver identidade visual — paleta de cores, tipografia, logo — me envia também que eu já entrego formatado nas suas cores. Com essas informações a entrega muda completamente.`
+  },
+  {
+    gpt: `PLANEJAMENTO DE CONTEÚDO\nDivulgação Workshop Claude na Prática\n\nSegunda-feira\n* Tema: Apresentação do workshop\n* Formato: Post estático ou reels\n* Ideia: Anunciar o evento com data e informações principais\n\nTerça-feira\n* Tema: Conteúdo educativo sobre IA\n* Formato: Carrossel\n* Ideia: Dicas sobre inteligência artificial para o dia a dia\n\nQuarta-feira\n* Tema: Bastidores e preparação\n* Formato: Stories\n* Ideia: Mostrar os bastidores da preparação do workshop\n\nQuinta-feira\n* Tema: Depoimentos e prova social\n* Formato: Post ou stories\n* Ideia: Compartilhar feedbacks de quem já participou\n\nSexta-feira\n* Tema: Último chamado\n* Formato: Reels ou post\n* Ideia: Lembrete final com urgência para garantir a vaga\n\nDica: use hashtags relevantes e CTA claro em todos os posts.`,
+    claude: `Como eu não tenho informações na memória sobre o seu negócio e não temos um Projeto configurado com o seu contexto, vou te entregar uma versão padrão. Ela já funciona, mas pode ficar muito melhor com mais contexto. Segue abaixo:\n\nPLANEJAMENTO DE CONTEÚDO\nSemana de divulgação — Workshop Claude na Prática (20/05)\n\nSegunda — Aquecimento\n- Formato: Reels curto\n- Ideia: "Você usa IA mas não sabe metade do que ela pode fazer pelo seu negócio." Gancho direto, sem revelar o workshop ainda.\n- Objetivo: gerar curiosidade\n\nTerça — Dica de Claude\n- Formato: Carrossel\n- Ideia: Mostre uma função real do Claude que pouca gente conhece. Termina com "a gente vai fazer isso ao vivo no dia 20."\n- Objetivo: mostrar autoridade e criar desejo\n\nQuarta — Convite\n- Formato: Reels ou post direto\n- Ideia: O convite de verdade. Conta o que vai acontecer, para quem é, o que a pessoa vai sair sabendo fazer.\n- Objetivo: conversão\n\nQuinta — Objeção\n- Formato: Stories sequenciais\n- Ideia: "Isso é pra mim se eu não sei nada de IA?" Responde a dúvida mais comum de quem quer ir mas tá na dúvida.\n- Objetivo: quebrar barreira\n\nSexta — Último aviso\n- Formato: Post simples e direto\n- Ideia: Data, horário, link. Sem enrolação. Quem estava esperando, esse é o sinal.\n- Objetivo: conversão final\n\n---\n\nQuer que eu personalize isso para o seu negócio? Me responde três perguntas rápidas:\n\n- Quantas vezes por semana você consegue postar de verdade?\n- Você tem algum conteúdo já gravado que pode reaproveitar?\n- Qual canal é o principal: Instagram, WhatsApp ou YouTube?\n\nSe tiver identidade visual — paleta de cores, tipografia, logo — me envia também que eu já entrego formatado nas suas cores. Com essas informações a entrega muda completamente.`
+  }
+];
+
+let popupTimer;
+
+function fecharPopup() {
+  document.getElementById('overlay').classList.remove('ativo');
+}
+
+function toggleSecao(id, btn) {
+  const conteudo = document.getElementById('conteudo-' + id);
+  const arrow = document.getElementById('arrow-' + id);
+  const aberto = conteudo.classList.contains('aberto');
+  conteudo.classList.toggle('aberto');
+  arrow.style.transform = aberto ? 'rotate(0deg)' : 'rotate(180deg)';
+}
+
+function toggleCards() {}
+
+function toggleCard(id) {
+  const conteudo = document.getElementById('conteudo-' + id);
+  const arrow = document.getElementById('arrow-' + id);
+  const aberto = conteudo.classList.contains('aberto');
+  conteudo.classList.toggle('aberto');
+  if (aberto) {
+    arrow.style.transform = 'rotate(0deg)';
+    arrow.classList.add('pisca');
+  } else {
+    arrow.style.transform = 'rotate(180deg)';
+    arrow.classList.remove('pisca');
+  }
+}
+
+function mostrar(idx, btn) {
+  document.querySelectorAll('.exemplo-btn').forEach(b => b.classList.remove('ativo'));
+  btn.classList.add('ativo');
+  document.getElementById('resGPT').textContent = RESPOSTAS[idx].gpt;
+  document.getElementById('resClaude').textContent = RESPOSTAS[idx].claude;
+
+  ['gpt','claude'].forEach(id => {
+    const conteudo = document.getElementById('conteudo-' + id);
+    const arrow = document.getElementById('arrow-' + id);
+    conteudo.classList.remove('aberto');
+    arrow.style.transform = 'rotate(0deg)';
+    arrow.classList.add('pisca');
+  });
+
+  clearTimeout(popupTimer);
+  popupTimer = setTimeout(() => {
+    document.getElementById('overlay').classList.add('ativo');
+  }, 15000);
+}
+
+mostrar(0, document.querySelector('.exemplo-btn'));
+</script>
+</body>
+</html>
